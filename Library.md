@@ -1,0 +1,6 @@
+* [ClassLoader/Java双亲委托](http://blog.csdn.net/briblue/article/details/54973413)
+* [Java-NIO](http://www.iteye.com/magazines/132-Java-NIO)
+* [Online-Book](https://github.com/justjavac/free-programming-books-zh_CN)
+* [mybatis](https://github.com/mybatis-book/book)
+* [MySql字符类型](http://blog.csdn.net/ebw123/article/details/51320564)
+* mysql：[mycat-mysql](http://www.cnblogs.com/cjing2011/category/888049.html)
