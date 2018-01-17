@@ -1,6 +1,6 @@
 * Spring-boot 除了打成jar包，直接通过内嵌tomcat运行外，还可以打包成war，发布到tomcat。以tomcat 8为例：
 
-project : [springboot-war](https://github.com/yangyp8110/blogs/tree/master/java/springboot-war)
+project : [springboot-war](https://github.com/yangyp8110/xx-dem/tree/master/java/springboot-war)
 
 ## Spring-boot项目改变：
 
