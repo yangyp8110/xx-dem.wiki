@@ -88,8 +88,8 @@
 * 错误详细：
 ```
 Field userService in com.demo.web.Controller.HomeController required a single bean, but 2 were found:
-	- userServiceImpl: defined in file [C:\Users\yangyuping\Desktop\r\maven-projects\web-app\target\classes\com\demo\web\Controller\UserServiceImpl.class]
-	- IUserService: defined in file [C:\Users\yangyuping\Desktop\r\maven-projects\web-app\target\classes\com\demo\web\Controller\IUserService.class]
+	- userServiceImpl: defined in file [C:\Users\xxx\Desktop\r\maven-projects\web-app\target\classes\com\demo\web\Controller\UserServiceImpl.class]
+	- IUserService: defined in file [C:\Users\xxx\Desktop\r\maven-projects\web-app\target\classes\com\demo\web\Controller\IUserService.class]
 ```
 * 原因：
 > `UserServiceImpl` 实现接口 `IUserService`
