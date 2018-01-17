@@ -9,7 +9,7 @@ Linux 常用命令：[Linux 常用命令](https://github.com/yangyp8110/xx-dem/w
 
 ElasticSearch：[学习随记](https://github.com/yangyp8110/xx-dem/wiki/ElasticSearch)
 
-cat监控平台 : [CAT监控平台搭建](http://www.cnxx-dem.com/softidea/p/5719331.html)
+cat监控平台 : [CAT监控平台搭建](http://www.cnblogs.com/softidea/p/5719331.html)
 
 Git + Gerrit ：[Git + Gerrit](https://github.com/yangyp8110/xx-dem/wiki/Git---Gerrit)
 Git + GitFlow
