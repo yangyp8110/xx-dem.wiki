@@ -7,7 +7,7 @@ elasticsearch-head：是集群管理工具、数据可视化、增删改查工�
 # head安装
 安装方式有两种，一种是使用命令安装(推荐)，一种是下载包安装。
 
-* 使用npm命令前，先安装nodejs ： [Nodejs安装](https://github.com/yangyp8110/blogs/wiki/Nodejs%E5%AE%89%E8%A3%85)  
+* 使用npm命令前，先安装nodejs ： [Nodejs安装](https://github.com/yangyp8110/xx-dem/wiki/Nodejs%E5%AE%89%E8%A3%85)  
 ```
 [esuser@yyp ~]$ mv elasticsearch-head-master install/
 [esuser@yyp ~]$ cd install/
