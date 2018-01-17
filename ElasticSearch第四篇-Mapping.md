@@ -275,4 +275,4 @@ pom.xml:
 </project>
 ```
 
-项目示例地址：[es.search.demo](https://github.com/yangyp8110/blogs/tree/master/java/com.es.search)
+项目示例地址：[es.search.demo](https://github.com/yangyp8110/xx-dem/tree/master/java/com.es.search)
