@@ -27,6 +27,10 @@ Apollo配置中心：[携程Apollo配置中心](https://github.com/ctripcorp/apo
    * [ctripcorp](https://github.com/ctripcorp/dal)
    * [mycat](http://www.mycat.io/)
 
+状态机：
+   * [状态机思路在程序设计中的应用](https://kb.cnblogs.com/page/528971/)
+   * [spring-statemachine](https://docs.spring.io/spring-statemachine/docs/1.2.8.RELEASE/reference/htmlsingle/)
+
 小工具：[工具收集](https://github.com/yangyp8110/xx-dem/wiki/%E5%B0%8F%E5%B7%A5%E5%85%B7)
 
 ----
