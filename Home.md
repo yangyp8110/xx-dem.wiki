@@ -2,7 +2,7 @@
 #### [java 篇](https://github.com/yangyp8110/xx-dem/wiki/java%E7%AF%87)
 #### [javaScript 篇](https://github.com/yangyp8110/xx-dem/wiki/JavaScript)
 #### [DataBase篇](https://github.com/yangyp8110/xx-dem/wiki/database%E7%AF%87)
-
+#### [Redies + lua 实现秒杀库存限制](https://www.cnblogs.com/scy251147/p/8371636.html)
 ## 工具 && 中间件
 
 Linux 常用命令：[Linux 常用命令](https://github.com/yangyp8110/xx-dem/wiki/Linux-%E5%91%BD%E4%BB%A4)
