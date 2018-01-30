@@ -27,6 +27,8 @@ Apollo配置中心：[携程Apollo配置中心](https://github.com/ctripcorp/apo
    * [ctripcorp](https://github.com/ctripcorp/dal)
    * [mycat](http://www.mycat.io/)
 
+metric：[官网](http://metrics.dropwizard.io/3.1.0/getting-started/)
+
 状态机：
    * [状态机思路在程序设计中的应用](https://kb.cnblogs.com/page/528971/)
    * [spring-statemachine](https://docs.spring.io/spring-statemachine/docs/1.2.8.RELEASE/reference/htmlsingle/)
