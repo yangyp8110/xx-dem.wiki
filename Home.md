@@ -52,6 +52,14 @@ metric：[官网](http://metrics.dropwizard.io/3.1.0/getting-started/)
 
 ----
 
+### 书籍资料
+* [Elastic Search 中文](https://elasticsearch.cn/book/elasticsearch_definitive_guide_2.x/index.html)
+* [Metric 官网](http://metrics.dropwizard.io/3.1.0/getting-started/)
+* Redis命令
+  * [官网](https://redis.io/commands/)
+  * [命令参考](http://doc.redisfans.com/)
+---
+
 ### 其他
 * modelmapper：[modelmapper.org](http://modelmapper.org/getting-started/)
 * com.github.pagehelper：[https://github.com/pagehelper/Mybatis-PageHelper](https://github.com/pagehelper/Mybatis-PageHelper)
