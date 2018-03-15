@@ -58,6 +58,8 @@ metric：[官网](http://metrics.dropwizard.io/3.1.0/getting-started/)
 * Redis命令
   * [官网](https://redis.io/commands/)
   * [命令参考](http://doc.redisfans.com/)
+* [中文资料馆](https://github.com/dyc87112/free-programming-books-zh_CN)
+
 ---
 
 ### 其他
