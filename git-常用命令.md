@@ -14,7 +14,7 @@
 * 创建分支：
   * 创建本地分支 git branch `<name>`
   * 创建远程分支 git push origin `<name>`
-  * 建立本地和远程分支联系 git branch --set-upstream-to origin/`<name>` `<name>`
+  * 建立本地和远程分支联系 git branch --set-upstream-to origin/`<remote name>` `<local name>`
   * 拉取分支 git pull
 
 * 切换分支：git checkout `<name>`
