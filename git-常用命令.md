@@ -14,6 +14,9 @@
 * 创建分支：
   * 创建本地分支 git branch `<name>`
   * 创建远程分支 git push origin `<name>`
+  * 建立本地和远程分支联系 git branch --set-upstream-to origin/release/release_20180517 release/release_20180517
+      Branch release/release_20180517 set up to track remote branch release/release_20180517 from origin.
+
 * 切换分支：git checkout `<name>`
 * 创建+切换分支：git checkout -b `<name>`
    > 相当于以下两条命令：
