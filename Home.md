@@ -19,6 +19,7 @@ CacheCloud : [cachecloud](https://github.com/sohutv/cachecloud/wiki)
 Redis：
    * [redis命令](https://redis.io/commands/)
    * [redis命令](http://doc.redisfans.com/)
+   * [redis故障转移](http://www.cnblogs.com/xishuai/p/redis-sentinel.html)
 
 
 Nexus自建maven仓库：[Nexus自建maven仓库](https://github.com/yangyp8110/xx-dem/wiki/Nexus%E8%87%AA%E5%BB%BAmaven%E4%BB%93%E5%BA%93)
