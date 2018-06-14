@@ -34,7 +34,7 @@ Warning: Permanently added '[192.168.74.131]:1003' (ECDSA) to the list of known 
 root@192.168.74.131's password: 
 ```
 
-### vi/vim 命令
+### vi/vim 命令([原文出处](https://blog.csdn.net/netdxy/article/details/50553543))
 ```
 接触linux操作系统之后使用vi/vim编辑器用的就比较多，其实vi/vim编辑文件特别方便，但是一些常见的指令模式下的命令确很容易忘，特别是复制剪切粘贴经常忘，所以小结下以后查用起来比较方便。
 
