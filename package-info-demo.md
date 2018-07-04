@@ -33,7 +33,5 @@ class PkConst {
         PkClass pkClass = new PkClass();
         pkClass.setAge(24);
         pkClass.setName("张三");
-
-        Class<?>[] interfaces = ITest.class.getInterfaces();
     }
 ```
