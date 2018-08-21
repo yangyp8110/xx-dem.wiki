@@ -1,3 +1,12 @@
+## pom依赖
+```xml
+        <dependency>
+            <groupId>net.sourceforge.javacsv</groupId>
+            <artifactId>javacsv</artifactId>
+            <version>2.0</version>
+        </dependency>
+```
+## 通用类
 ```java
 public class CsvUtils {
     private static final Charset DEFAULT_CHARSET = Charset.forName("GB2312");
