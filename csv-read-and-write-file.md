@@ -100,3 +100,35 @@ public class CsvUtils {
     }
 }
 ```
+## 读取/写入数据
+```java
+    private static final String[] header = {"列1", "列2", "列3", "列4", "列5", "列6", "列7", "列8", "列9", "列10", "列11"};
+    private static final String[] headerCol = {"id", "col1", "col2", "col3", "col4", "col5", "col6", "col7", "col8", "col9", "col10"};
+
+    public static void writeCsvData(String filePath, Integer count) throws IOException {
+        long l = System.currentTimeMillis();
+
+        // 表头
+        String[] headers = header;
+        List<DataDemo> dataList = getDataList(count);
+        List<String[]> dataRows = new ArrayList<>(dataList.size());
+        // 添加表头
+        for (DataDemo data : dataList) {
+            String[] rowTxt = new String[]{String.valueOf(data.getId()), data.getCol1(), data.getCol2(), data.getCol3(), data.getCol4(), data.getCol5(), data.getCol6(), data.getCol7(), data.getCol8(), data.getCol9(), data.getCol10()};
+            studentRows.add(rowTxt);
+        }
+        CsvUtils.write(filePath, headers, dataRows, Charset.forName("GB2312"));
+
+        System.out.println("write csv data:" + dataRows.size() + ",cost:" + (System.currentTimeMillis() - l));
+    }
+
+    public static void readCsvData(String filePath) throws IOException {
+        long l = System.currentTimeMillis();
+
+        String[] fields = headerCol;
+        String read = CsvUtils.read(filePath, fields);
+        List<DataDemo> infoList = JSON.parseArray(read, DataDemo.class);
+
+        System.out.println("read csv data:" + infoList.size() + ",cost:" + (System.currentTimeMillis() - l));
+    }
+```
