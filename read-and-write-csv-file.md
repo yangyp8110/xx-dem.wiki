@@ -114,7 +114,8 @@ public class CsvUtils {
         List<String[]> dataRows = new ArrayList<>(dataList.size());
         // 添加表头
         for (DataDemo data : dataList) {
-            String[] rowTxt = new String[]{String.valueOf(data.getId()), data.getCol1(), data.getCol2(), data.getCol3(), data.getCol4(), data.getCol5(), data.getCol6(), data.getCol7(), data.getCol8(), data.getCol9(), data.getCol10()};
+            String[] rowTxt = new String[]{String.valueOf(data.getId()), data.getCol1(), data.getCol2(), data.getCol3(),
+ data.getCol4(), data.getCol5(), data.getCol6(), data.getCol7(), data.getCol8(), data.getCol9(), data.getCol10()};
             studentRows.add(rowTxt);
         }
         CsvUtils.write(filePath, headers, dataRows, Charset.forName("GB2312"));
