@@ -1,3 +1,4 @@
+## pom依赖
 ```xml
         <dependency>
             <groupId>org.apache.poi</groupId>
@@ -15,13 +16,14 @@
             <version>3.15</version>
         </dependency>
 
-
+        <!--大量数据读取-->
         <dependency>
             <groupId>xerces</groupId>
             <artifactId>xercesImpl</artifactId>
             <version>2.11.0</version>
         </dependency>
 ```
+## 读取/写入公用类
 ```java
     //2003- 版本的excel
     private final static String excel2003L ="xls";
