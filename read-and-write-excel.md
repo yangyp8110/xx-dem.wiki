@@ -233,3 +233,177 @@
     }
 }
 ```
+## 大量数据读取（转化为SAX方式读取）
+```java
+package com.logback.demo.util;
+
+import org.apache.poi.openxml4j.exceptions.OpenXML4JException;
+import org.apache.poi.openxml4j.opc.OPCPackage;
+import org.apache.poi.xssf.eventusermodel.XSSFReader;
+import org.apache.poi.xssf.model.SharedStringsTable;
+import org.apache.poi.xssf.usermodel.XSSFRichTextString;
+import org.xml.sax.Attributes;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+import org.xml.sax.XMLReader;
+import org.xml.sax.helpers.DefaultHandler;
+import org.xml.sax.helpers.XMLReaderFactory;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.*;
+
+/**
+ * POI读取excel有两种模式，一种是用户模式，一种是事件驱动模式
+ * 采用SAX事件驱动模式解决XLSX文件，可以有效解决用户模式内存溢出的问题，
+ * 该模式是POI官方推荐的读取大数据的模式，在用户模式下，数据量较大，Sheet较多，或者是有很多无用的空行的情况下，容易出现内存溢出
+ * <p>
+ * 用于解决.xlsx2007版本大数据量问题
+ **/
+public class SheetHandler extends DefaultHandler {
+    private SharedStringsTable sst;
+    private String lastContents;
+    private boolean nextIsString;
+
+    private int sheetIndex = -1;
+    private List<String> rowList = new ArrayList<>();
+    public Map<Integer, Map<Integer, String>> dataMap = new HashMap<>();
+    private int curRow = 0;
+    private int curCol = 0;
+
+    /**
+     * 读取第一个sheet
+     *
+     * @param path
+     * @throws Exception
+     */
+    public void readFirstSheet(String path) throws OpenXML4JException, IOException, SAXException {
+        OPCPackage pkg = OPCPackage.open(path);
+        XSSFReader r = new XSSFReader(pkg);
+        SharedStringsTable sst = r.getSharedStringsTable();
+
+        XMLReader parser = fetchSheetParser(sst);
+
+        Iterator<InputStream> sheets = r.getSheetsData();
+        /**只读取第一个sheet*/
+        if (sheets.hasNext()) {
+            curRow = 0;
+            sheetIndex++;
+            InputStream sheet = sheets.next();
+            InputSource sheetSource = new InputSource(sheet);
+            parser.parse(sheetSource);
+            sheet.close();
+        }
+    }
+
+    /**
+     * 读取所有工作簿的入口方法
+     *
+     * @param path
+     * @throws Exception
+     */
+    public void readAllSheet(String path) throws OpenXML4JException, IOException, SAXException {
+        OPCPackage pkg = OPCPackage.open(path);
+        XSSFReader r = new XSSFReader(pkg);
+        SharedStringsTable sst = r.getSharedStringsTable();
+
+        XMLReader parser = fetchSheetParser(sst);
+
+        //遍历所有sheet
+        Iterator<InputStream> sheets = r.getSheetsData();
+        while (sheets.hasNext()) {
+            curRow = 0;
+            sheetIndex++;
+            InputStream sheet = sheets.next();
+            InputSource sheetSource = new InputSource(sheet);
+            parser.parse(sheetSource);
+            sheet.close();
+        }
+        pkg.close();
+    }
+
+    /**
+     * 该方法自动被调用，每读一行调用一次，在方法中写自己的业务逻辑即可
+     *
+     * @param sheetIndex 工作簿序号
+     * @param curRow     处理到第几行
+     * @param rowList    当前数据行的数据集合
+     */
+    public void optRow(int sheetIndex, int curRow, List<String> rowList) {
+        if (curRow == 0) {
+            //跳过表头
+            return;
+        }
+        Map<Integer, String> colVal = new HashMap<>(rowList.size());
+        for (int i = 0; i < rowList.size(); i++) {
+            colVal.put(i, rowList.get(i));
+        }
+        dataMap.put(curRow, colVal);
+        //System.out.println("read sheet:" + sheetIndex + ",row:" + curRow);
+    }
+
+
+    public XMLReader fetchSheetParser(SharedStringsTable sst) throws SAXException {
+        XMLReader parser = XMLReaderFactory
+                .createXMLReader("org.apache.xerces.parsers.SAXParser");
+        this.sst = sst;
+        parser.setContentHandler(this);
+        return parser;
+    }
+
+    @Override
+    public void startElement(String uri, String localName, String name, Attributes attributes) throws SAXException {
+        // c => 单元格
+        if (("c").equals(name)) {
+            // 如果下一个元素是 SST 的索引，则将nextIsString标记为true
+            String cellType = attributes.getValue("t");
+            if (cellType != null && ("s").equals(cellType)) {
+                nextIsString = true;
+            } else {
+                nextIsString = false;
+            }
+        }
+        // 置空
+        lastContents = "";
+    }
+
+    @Override
+    public void endElement(String uri, String localName, String name) throws SAXException {
+        // 根据SST的索引值的到单元格的真正要存储的字符串
+        // 这时characters()方法可能会被调用多次
+        if (nextIsString) {
+            try {
+                int idx = Integer.parseInt(lastContents);
+                lastContents = new XSSFRichTextString(sst.getEntryAt(idx))
+                        .toString();
+            } catch (Exception e) {
+
+            }
+        }
+
+        // v => 单元格的值，如果单元格是字符串则v标签的值为该字符串在SST中的索引
+        // 将单元格内容加入rowlist中，在这之前先去掉字符串前后的空白符
+        if ("c".equals(name)) {
+            String value = lastContents.trim();
+            value = "".equals(value) ? " " : value;
+            rowList.add(curCol, value);
+            curCol++;
+        } else {
+            // 如果标签名称为 row ，这说明已到行尾，调用 optRows() 方法
+            if ("row".equals(name)) {
+                optRow(sheetIndex, curRow, rowList);
+                rowList.clear();
+                curRow++;
+                curCol = 0;
+            }
+        }
+    }
+
+    @Override
+    public void characters(char[] ch, int start, int length) throws SAXException {
+        // 得到单元格内容的值(统一以string读取)
+        lastContents += new String(ch, start, length);
+    }
+}
+
+```
